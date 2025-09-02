@@ -1,0 +1,89 @@
+[tool.poetry]
+name = "opennre"
+version = "0.1.0"
+description = "An open source toolkit for relation extraction"
+authors = ["Tianyu Gao <gaotianyu1350@126.com>"]
+readme = "README.md"
+homepage = "https://github.com/thunlp/opennre"
+repository = "https://github.com/thunlp/opennre"
+license = "MIT"
+packages = [{include = "opennre"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+# Core dependencies - install these with: poetry install --only=main
+numpy = ">=1.17.0"
+torch = ">=1.3.0"
+transformers = ">=2.0.0"
+scikit-learn = ">=0.21.0"
+tqdm = ">=4.30.0"
+requests = ">=2.20.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+[tool.poetry.scripts]
+# Note: Poetry scripts require a function format like module:function
+# For running tests, use: poetry run pytest
+# The following creates convenient aliases (but they need the pytest module format)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=opennre",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80",
+    "-v"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow running tests"
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["opennre"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/virtualenv/*",
+    "*/.tox/*",
+    "*/.pytest_cache/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
